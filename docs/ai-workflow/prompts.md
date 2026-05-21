@@ -26,33 +26,15 @@ Claude asked five single-select questions. My picks, verbatim from the option la
 >
 > rest looks right
 
-(approving section 2, data flow)
-
-> yes, keep going
-
 (section 3, URL state schema — redirect to nuqs)
 
 > use nuqs for url state
-
-(approving section 3 revised)
-
-> yes
 
 (section 4, SSE patcher — flag the JSON.stringify-in-deps pattern)
 
 > json.stringify in deps does not seem safe. use spread on queryKey instead?
 
-(approving section 4 revised, then sections 5–8 in turn)
-
-> yes
-
-> yes
-
-> yes
-
-> yes
-
-> yes
+Approved remaining sections (2, 5, 6, 7, 8) without changes.
 
 ## 4. Spec inline-fix request before approval
 
