@@ -144,3 +144,43 @@ What's **not** decided for you:
 - Reply to the task email with questions. Aim for one batched question rather than a stream — we're fast but not instant.
 
 Good luck.
+
+---
+
+## Submission notes
+
+### What I built
+
+Campaign Performance widget meeting all six brief requirements:
+
+1. **Creator table** — name + handle, status badge, views, conversions, conversion rate, Boost. Click any numeric column header to sort. Default sort = conversion rate desc.
+2. **Filter bar** — search, multi-select status chips, min-rate slider. All filter + sort state lives in the URL via `nuqs` and is fully shareable.
+3. **Live updates** — SSE merges into the TanStack Query cache by `creatorId`; only the patched row re-renders (memoized `CreatorRow`) and flashes briefly to surface the change.
+4. **Boost** — optimistic via `useMutation` `onMutate`/`onError`. 409 ("already boosted") is special-cased — no rollback, info toast, refetch. 500 rolls back and toasts error.
+5. **Empty / loading / error** — covered for initial fetch, filtered-to-zero, empty campaign, SSE drop, and boost failure.
+6. **Arabic + English** — `dir` + Tailwind logical properties, custom `useT` hook, dictionaries in `client/src/i18n/`. Language persists in the URL (`?lang=ar`) so links are shareable in either locale.
+
+### Three most interesting decisions
+
+1. **URL as filter store via `nuqs`** — instead of Zustand/component state. Filters, sort, and language are all shareable. Search input has a 250ms throttle on the URL write so typing doesn't thrash `history.replaceState`.
+2. **SSE patches `setQueryData`, never invalidates** — keeps the optimistic boost flag intact across stream ticks, since the SSE merge only touches `views/conversions/conversionRate`. No race between live updates and in-flight boost mutations.
+3. **Real RTL, not faked** — strict logical-property discipline (`ps-*`, `pe-*`, `start-*`, `end-*`), enforced by a grep step in the verification checklist. Numbers use `Intl.NumberFormat` with western digits in both locales for finance readability.
+
+### Stack additions on top of the starter
+
+- `nuqs` — URL state for filters/sort/lang. No router dep.
+
+### What I'd do next
+
+- Add a `vitest` suite around `lib/filter.ts` and the merge function in `useLiveStream`.
+- Pagination or virtualization for campaigns at the 100-creator upper bound (currently unpaginated, fine for 50–100).
+- Row-level loading shimmer when a boost is in-flight on a row.
+- Sparkline column showing the last ~30s of `views` deltas for live creators.
+- A short server-side guard returning 410 if SSE has been silent for >60s, surfaced as a more explicit "stream stale" affordance.
+
+### AI workflow artifacts
+
+- `CLAUDE.md` — locked architecture decisions used as Claude Code's project rules.
+- `docs/superpowers/specs/2026-05-21-campaign-performance-widget-design.md` — the design spec Claude generated and I approved.
+- `docs/superpowers/plans/2026-05-21-campaign-performance-widget.md` — the bite-sized implementation plan Claude wrote and then executed.
+- `docs/ai-workflow/prompts.md` — additional reusable prompts (if present).
