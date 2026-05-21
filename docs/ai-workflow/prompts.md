@@ -41,7 +41,6 @@ Approved remaining sections (2, 5, 6, 7, 8) without changes.
 > 2 fixes
 >
 > - useBoost doesn't distinguish 409 from 500.
->
 > - add .withOptions to the q parser in the useFilters code block. it's described but missing from the code. will get missed during implementation.
 
 ## 5. Spec approval
@@ -51,11 +50,3 @@ Approved remaining sections (2, 5, 6, 7, 8) without changes.
 ## 6. Plan execution
 
 > commit the docs first then go with subagents
-
-## 7. Submission-prep menu picks
-
-Claude asked two questions before the final SHA. My picks:
-
-1. **Stage docs/ai-workflow/prompts.md before final SHA?** → `Commit it (Recommended)`, with the inline note:
-   > update docs/ai-workflow/prompts.md with every prompt I sent you across this build. chronological, verbatim, no cleanup. group by phase: brainstorm, spec review, plan review, execution. include the trigger prompts and the inline fixes I sent (the 409 + throttleMs ones, the useLiveStream queryKey one, etc.) then wait for me to approve before pushing.
-2. **Push to origin/main after final commit?** → `Push now (Recommended)` (held pending approval per the inline note above)
