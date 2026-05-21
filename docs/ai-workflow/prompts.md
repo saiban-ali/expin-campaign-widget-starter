@@ -50,3 +50,19 @@ Approved remaining sections (2, 5, 6, 7, 8) without changes.
 ## 6. Plan execution
 
 > commit the docs first then go with subagents
+
+## 7. Post-submission tuning
+
+Test plan + perf polish after the submission SHA was pushed.
+
+> write a manual testing plan. cover all use cases. make sure tests are according to the implementation and there are no inconsistencies.
+
+> on sse I see renders on filterbar and some table header cells. please see what's going on and fix it.
+
+> when updating a filter like typing text, using slider or clicking on the status badge in the filter bar rerenders the whole filter bar and each filter component inside it. please fix it. on a filter update the rest of the filters should not re-render.
+
+> clear filter button shifts layout when it becomes visible. fix it.
+
+> how long after starting mock server does the indicator go from connecting to live again?
+
+> after starting the mock server again the indicator still stuck in reconnecting state. and the rows are not updating for minutes. find the problem and let me know what is causing the issue before fixing.
